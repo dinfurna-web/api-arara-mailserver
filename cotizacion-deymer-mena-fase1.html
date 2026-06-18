@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cotización · Sistema de Conversión Digital · Fase 1 · Deymer Mena · ARARA Expert</title>
+<!--
+  ════════════════════════════════════════════════════════════════════
+  COTIZACIÓN RESUMIDA — UNA SOLA PANTALLA  ·  ARARA Expert
+  ────────────────────────────────────────────────────────────────────
+  CÓMO EDITAR LOS MONTOS:
+  Buscá los textos marcados con  ◀ EDITAR  más abajo (o el resaltado
+  amarillo en pantalla). Reemplazá cada "$•••" por el valor real.
+  El único monto confirmado es el diseño web: $800 → $400.
+  Cuando termines, borrá el banner "BORRADOR" (bloque .draft-flag).
+  Para enviar como PDF: abrir en el navegador → Imprimir → Guardar como PDF.
+  ════════════════════════════════════════════════════════════════════
+-->
+<style>
+  :root{
+    --ivory:#fbfaf7;
+    --ink:#1c1b18;
+    --muted:#6f6b62;
+    --gold:#b3923f;
+    --gold-soft:#e6d6a8;
+    --line:#e9e2cf;
+    --accent:#2f2fae;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ivory);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.45}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .sheet{
+    max-width:1080px;margin:0 auto;padding:26px 38px 30px;
+    min-height:100vh;display:flex;flex-direction:column;gap:18px;
+  }
+
+  /* ---- Header ---- */
+  .top{display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--gold-soft);padding-bottom:12px}
+  .brand{font-family:Georgia,serif;font-size:20px;letter-spacing:.5px}
+  .brand b{color:var(--gold);font-weight:700}
+  .top .meta{font-size:9.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+
+  /* ---- Title ---- */
+  .tag{display:inline-block;border:1px solid var(--gold-soft);border-radius:30px;
+    padding:5px 14px;font-size:9.5px;letter-spacing:2.5px;color:var(--gold);
+    text-transform:uppercase;font-weight:600}
+  h1{font-family:Georgia,serif;font-size:33px;line-height:1.12;margin-top:12px;font-weight:600}
+  h1 em{font-style:italic;color:var(--gold)}
+  .lede{color:var(--muted);font-size:13.5px;max-width:760px;margin-top:9px}
+  .lede b{color:var(--ink);font-weight:600}
+
+  /* ---- Columns ---- */
+  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;flex:1;align-items:start}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+
+  .block-title{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .block-title::after{content:"";height:1px;flex:1;background:var(--line)}
+
+  /* ---- Flow ---- */
+  .flow{display:flex;flex-direction:column;gap:9px}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .num{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--gold);
+    color:var(--gold);font-family:Georgia,serif;font-size:13px;
+    display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .step h3{font-size:13.5px;font-weight:600}
+  .step p{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .phase2{margin-top:6px;background:#f4f1ff;border:1px solid #ddd9f7;border-radius:10px;
+    padding:11px 14px;font-size:11.5px;color:#3a387a}
+  .phase2 b{color:var(--accent)}
+  .timeline{margin-top:10px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .timeline b{color:var(--ink)}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+  /* ---- Modules ---- */
+  .mods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .mod h4{font-size:12px;font-weight:600}
+  .mod span{font-size:10.5px;color:var(--muted)}
+
+  /* ---- Pricing ---- */
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .row{display:flex;justify-content:space-between;align-items:center;
+    padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+  .row:last-of-type{border-bottom:none}
+  .row .lbl{color:var(--ink)}
+  .row .amt{font-family:Georgia,serif;font-variant-numeric:tabular-nums}
+  .was{color:#b9b3a5;text-decoration:line-through;font-size:11px;margin-right:6px}
+  .now{color:var(--gold);font-weight:700}
+  .edit{background:#fff4c2;border-radius:4px;padding:0 5px;border:1px dashed #e3c64e;cursor:text}
+  .badge{display:inline-block;background:#f1f8f0;color:#3c7a43;border:1px solid #cfe6cf;
+    border-radius:20px;padding:1px 8px;font-size:9px;letter-spacing:.5px;text-transform:uppercase;margin-left:6px;vertical-align:middle}
+  .total{display:flex;justify-content:space-between;align-items:baseline;
+    margin-top:12px;padding-top:12px;border-top:2px solid var(--ink)}
+  .total .lbl{font-family:Georgia,serif;font-size:15px}
+  .total .amt{font-family:Georgia,serif;font-size:24px;color:var(--gold);font-weight:700}
+  .note{font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+  .note b{color:var(--ink)}
+
+  /* ---- Footer ---- */
+  .foot{border-top:1px solid var(--gold-soft);padding-top:11px;margin-top:4px;
+    display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--muted)}
+
+  /* ---- Draft banner ---- */
+  .draft-flag{background:#fff4c2;border:1px solid #e3c64e;border-radius:8px;
+    padding:9px 14px;font-size:11.5px;color:#7a5d00}
+  .draft-flag b{color:#5c4600}
+
+  @media print{
+    .draft-flag{display:none}
+    .edit{background:none;border:none;padding:0}
+    body,html{background:#fff}
+    .sheet{min-height:auto}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- Borralo cuando completes los montos -->
+  <div class="draft-flag">
+    <b>BORRADOR —</b> completá los montos resaltados en amarillo (los marcados con “$•••”).
+    El diseño web ya está confirmado ($800 → $400). Luego borrá este aviso.
+  </div>
+
+  <header class="top">
+    <div class="brand">ARARA <b>Expert</b></div>
+    <div class="meta">Estrategia Digital · Firmas Legales · Propuesta Confidencial · 06/2026</div>
+  </header>
+
+  <div>
+    <span class="tag">Fase 1 · Infraestructura del sistema de conversión</span>
+    <h1>Sistema de <em>Conversión Digital</em><br>para Deymer Mena</h1>
+    <p class="lede">
+      Infraestructura completa de captación de clientes para una práctica legal
+      <b>transfronteriza Colombia ↔ Estados Unidos</b>: estrategia, web bilingüe
+      (español e inglés), medición e indexación en Google. La base que en
+      <b>Fase 2</b> se activa con Google Ads para generar consultas calificadas
+      en ambos mercados, de forma medible.
+    </p>
+  </div>
+
+  <div class="cols">
+
+    <!-- ░░░ FLUJO ░░░ -->
+    <section>
+      <div class="block-title">El flujo · cómo se generan los clientes</div>
+      <div class="flow">
+        <div class="step">
+          <div class="num">1</div>
+          <div><h3>Te encuentran en Google</h3>
+            <p>Personas buscan abogado en español e inglés; el SEO y la indexación hacen que tu web aparezca en ambos mercados.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div><h3>La web convierte la visita</h3>
+            <p>Sitio bilingüe con mensajes y copywriting pensados para que el visitante confíe y deje su consulta.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div><h3>Recibís consultas calificadas</h3>
+            <p>Llegan contactos reales —no curiosos— de Colombia y Estados Unidos.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div><h3>Todo queda medido</h3>
+            <p>Cada consulta se rastrea: sabés de dónde vino y qué funciona.</p></div>
+        </div>
+      </div>
+      <div class="phase2">
+        <b>Fase 2 (siguiente etapa):</b> con esta base lista, se activa Google Ads
+        para multiplicar el volumen de consultas de forma predecible.
+      </div>
+      <div class="timeline"><span class="dot"></span><b>Implementación:</b>&nbsp;30 días.</div>
+    </section>
+
+    <!-- ░░░ MÓDULOS + INVERSIÓN ░░░ -->
+    <section>
+      <div class="block-title">Qué incluye la Fase 1</div>
+      <div class="mods">
+        <div class="mod"><h4>Estrategia + copywriting</h4><span>Mensajes y posicionamiento</span></div>
+        <div class="mod"><h4>Web bilingüe ES / EN</h4><span>Diseño orientado a conversión</span></div>
+        <div class="mod"><h4>SEO + indexación</h4><span>Aparecer en Google</span></div>
+        <div class="mod"><h4>Medición / analítica</h4><span>Seguimiento de consultas</span></div>
+      </div>
+
+      <div class="block-title">Inversión</div>
+      <div class="price-card">
+        <!-- ◀ EDITAR: reemplazá cada $••• por el monto real -->
+        <div class="row"><span class="lbl">Estrategia + copywriting</span>
+          <span class="amt"><span class="edit">$•••</span></span></div>
+
+        <div class="row"><span class="lbl">Diseño web bilingüe (ES/EN)
+          <span class="badge">Aporta su web</span></span>
+          <span class="amt"><span class="was">$800</span><span class="now">$400</span></span></div>
+
+        <div class="row"><span class="lbl">SEO + indexación</span>
+          <span class="amt"><span class="edit">$•••</span></span></div>
+
+        <div class="row"><span class="lbl">Medición / analítica</span>
+          <span class="amt"><span class="edit">$•••</span></span></div>
+
+        <div class="total"><span class="lbl">Total Fase 1</span>
+          <span class="amt"><span class="edit">$•••</span></span></div>
+      </div>
+      <p class="note">
+        <b>Valoración de tu página:</b> el diseño web se ajusta de <b>$800 a $400</b>
+        porque aportás tu sitio actual. Los valores no incluyen la inversión
+        publicitaria de Fase 2 (Google Ads).
+      </p>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <span>Arara Expert · Propuesta Confidencial</span>
+    <span>Válida 14 días desde recepción</span>
+  </footer>
+
+</div>
+</body>
+</html>
